@@ -1,19 +1,18 @@
-import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import Block, { type Vec3 } from "./Block";
+import Brick, { BRICK_SIZE } from "./Brick";
+import Paddle from "./Paddle";
+import type { Vec3 } from "./TexturedBlock";
 import "./Game.css";
-
-const BLOCK_SIZE = 2;
 
 // Plus shape laid out on the x–z plane (y stays 0).
 // The camera looks straight down with -z as screen-up,
 // so -z appears at the top of the screen and +z at the bottom.
-const blockPositions: Vec3[] = [
+const brickPositions: Vec3[] = [
   [0, 0, 0], // center
-  [-BLOCK_SIZE, 0, 0], // left
-  [BLOCK_SIZE, 0, 0], // right
-  [0, 0, -BLOCK_SIZE], // up
-  [0, 0, BLOCK_SIZE], // down
+  [-BRICK_SIZE, 0, 0], // left
+  [BRICK_SIZE, 0, 0], // right
+  [0, 0, -BRICK_SIZE], // up
+  [0, 0, BRICK_SIZE], // down
 ];
 
 const Game = () => {
@@ -31,14 +30,15 @@ const Game = () => {
       <Canvas
         style={{ position: "absolute", inset: 0 }}
         orthographic
-        camera={{ position: [0, 20, 0], zoom: 20, up: [0, 0, -1] }}
+        camera={{ position: [0, 20, 0], zoom: 5, up: [0, 0, -1] }}
       >
-        {/* Only the blocks wait for the texture to load; the page renders right away */}
-        <Suspense fallback={null}>
-          {blockPositions.map((pos, i) => (
-            <Block key={i} position={pos} size={BLOCK_SIZE} />
-          ))}
-        </Suspense>
+        {/* Each block handles its own loading (Suspense) and missing textures */}
+        {brickPositions.map((pos) => (
+          // Position as key: stays stable when bricks are removed or reordered
+          <Brick key={pos.toString()} position={pos} />
+        ))}
+
+        <Paddle />
       </Canvas>
     </div>
   );
