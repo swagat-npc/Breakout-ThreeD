@@ -1,7 +1,5 @@
 #game-container {
-  background: red;
+  background: #1d1833;
   flex-grow: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
 }

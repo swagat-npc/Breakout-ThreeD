@@ -29,6 +29,7 @@ const Game = () => {
           from flex-grow and isn't a fixed height the percentage can use.
       */}
       <Canvas
+        style={{ position: "absolute", inset: 0 }}
         orthographic
         camera={{ position: [0, 20, 0], zoom: 20, up: [0, 0, -1] }}
       >
